@@ -42,3 +42,22 @@ ClientFlow 最终包含 React Web、Express API、共享包，以及后期的 Sp
 当前还没有安装测试框架，因此根 `test` 命令会跳过没有测试脚本的 workspace；测试将在页面骨架稳定后加入，不能把“没有失败”误认为“已经有测试覆盖”。
 
 下一步先逐个理解 Vite 模板文件，再把默认演示页面改成 ClientFlow 的最小页面骨架。之后才创建 Express API。
+
+## Express API 骨架
+
+`apps/api` 使用 Express 5 和 TypeScript。应用创建与端口监听分为两个文件：
+
+- `src/app.ts`：创建并配置 Express 应用，后续路由和中间件从这里接入；
+- `src/server.ts`：读取端口并启动 HTTP 服务器。
+
+开发环境由 Node.js 直接运行 TypeScript 源文件。直接运行不会执行完整类型检查，因此 `typecheck` 仍是独立且必要的命令；生产构建则由 TypeScript 编译器生成 `dist` 中的 JavaScript。
+
+健康检查路由已经实现：`GET /api/v1/health` 返回 HTTP 200 和统一的 `data` JSON 结构。
+
+## API 测试环境
+
+API 使用 Vitest 运行测试，使用 Supertest 直接向 Express `app` 发出模拟 HTTP 请求。测试导入 `app.ts` 而不是 `server.ts`，因此不会占用固定端口，也不会在测试结束后留下运行中的服务器。
+
+第一个集成测试需要保护健康检查的三个约定：状态码为 200、响应类型为 JSON、响应体包含既定的 `data` 结构。
+
+该测试现已实现并通过。生产 TypeScript 配置排除了 `*.test.ts`，避免 Vitest 同时运行源测试和 `dist` 中的重复构建产物。

@@ -19,8 +19,8 @@ ClientFlow 是一个面向自由职业者、小型工作室和服务型团队的
 - [x] 检查 Node.js、npm 和 Git 环境
 - [x] 建立 npm workspaces 根配置
 - [x] 创建 React + TypeScript Web 应用
-- [ ] 创建 Express + TypeScript API
-- [ ] 完成前后端健康检查
+- [x] 创建 Express + TypeScript API
+- [ ] 完成前后端健康检查（API 已完成，Web 尚未连接）
 
 阶段 0 的文档入口见 [`docs/phase-0/README.md`](docs/phase-0/README.md)。学习过程记录见 [`docs/learning-log.md`](docs/learning-log.md)，英文技术名词见 [`docs/glossary.md`](docs/glossary.md)。
 
