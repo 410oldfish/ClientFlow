@@ -1,0 +1,5 @@
+node_modules/
+**/dist/
+**/coverage/
+package-lock.json
+ClientFlow-Codex-全栈项目实施指南.md

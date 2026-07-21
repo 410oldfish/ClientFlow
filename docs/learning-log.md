@@ -113,3 +113,43 @@
 - 原因是 TypeScript 构建把 `app.test.ts` 编译到 `dist/app.test.js`，Vitest 同时发现源文件和构建产物。
 - API 的 `tsconfig.json` 已排除 `*.test.ts`，生产构建不应包含测试代码。
 - 这说明测试数量异常也需要调查，不能只看到绿色结果就认为配置正确。
+
+### CORS 配置通过
+
+- API 只向配置的 Web 来源返回允许读取响应的 CORS 响应头。
+- Supertest 请求携带 `Origin: http://localhost:5173`，测试确认响应头与允许来源一致。
+- API 测试保持为一个，根级检查全部通过。
+- CORS 不是认证或权限控制；它由浏览器执行，决定页面脚本能否读取跨来源响应。
+
+## 2026-07-21：React 状态与 Effect
+
+### Hook 位置错误
+
+- `ServiceStatus` 类型可以定义在组件函数外，因为类型不保存某个组件的运行状态。
+- `useState` 和 `useEffect` 被写在 `App` 外部，触发 `rules-of-hooks`。
+- Hook 必须在组件函数或自定义 Hook 的顶层调用，让 React 能按稳定顺序把状态关联到正确组件。
+
+### 测试文件 import 语法错误
+
+- 测试文件把模块路径写成反引号，例如 ``from `vitest` ``。
+- 静态 `import ... from` 只接受单引号或双引号字符串，不接受模板字符串。
+- 解析失败后出现的多个“找不到模块”属于连锁错误，调试时应优先修复输出中的第一个语法错误。
+
+### React 健康状态测试通过
+
+- 成功响应测试验证“正在检查 API”最终变为“API 服务正常”。
+- 网络失败测试验证页面最终显示“API 服务不可用”。
+- `restoreMocks: true` 在测试之间恢复 `fetch` 监听。
+- 测试 setup 在每个用例后清理 DOM，保证测试隔离，不让上一个组件残留影响下一个测试。
+
+### 根级开发与检查命令
+
+- `npm run dev` 使用 concurrently 同时启动 API 和 Web，并能一起停止。
+- `npm run check` 统一执行两个 workspace 的 lint、类型检查、测试和构建。
+- 本地统一命令将被 CI 直接复用，避免本地和远程维护不同的检查步骤。
+
+### CI 路径第一次审查
+
+- workflow 内容正确，但最初放在 `.git/workflows/ci.yml`。
+- `.git` 是 Git 内部数据库，不是项目文件目录，其中的 workflow 不会被 GitHub 识别。
+- GitHub Actions 的正确路径是仓库根目录下的 `.github/workflows/ci.yml`。
